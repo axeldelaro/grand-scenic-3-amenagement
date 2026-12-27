@@ -2,891 +2,166 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Aménagement Modulaire — Renault Grand Scénic 3 (7 places)</title>
-  <meta name="description" content="Dossier technique complet, chiffré, illustré et interactif pour aménager un Renault Grand Scénic 3 1.5 dCi (7 places) en plancher plat modulaire 100 % amovible avec rangements et accès Rang 3.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Grand Scénic 3 — Atelier Modulaire (7 places)</title>
+  <meta name="description" content="Application web atelier complète pour aménager un Renault Grand Scénic 3 1.5 dCi (7 places) : simulateur 4 modes, calculateur 12 points, plan de débit SVG temps réel, tutoriel interactif 18 étapes et suivi budget GSB.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+  <a class="skip-link" href="#view-root">Aller au contenu principal</a>
 
-  <!-- Top Header -->
-  <header class="topbar" role="banner">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge" aria-hidden="true">GS3 · 7P</span>
+  <div class="app-shell">
+    <!-- PERSISTENT DESKTOP SIDEBAR -->
+    <aside class="app-sidebar" aria-label="Navigation principale">
+      <div class="sb-brand">
+        <span class="brand-mark" aria-hidden="true">GS3</span>
         <div>
-          <span class="brand-title">Grand Scénic 3 — Dossier Atelier</span>
-          <span class="brand-sub">Plancher plat modulaire « Puzzle » · 100 % amovible VP</span>
+          <strong>Grand Scénic 3</strong>
+          <small>Atelier Modulaire · 7 pl.</small>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-ghost" id="btn-print" title="Imprimer ou enregistrer en PDF">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>Imprimer / PDF</span>
-        </button>
-        <button type="button" class="btn btn-ghost" id="btn-theme" aria-label="Basculer le thème clair/sombre" title="Thème clair / sombre">
-          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <span class="hide-sm">Thème</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile quick-nav bar -->
-    <nav class="mobile-nav" aria-label="Navigation rapide mobile">
-      <a href="#synthese">1. Synthèse</a>
-      <a href="#cotes">2. Cotes &amp; 12 pts</a>
-      <a href="#conception">3. Conception</a>
-      <a href="#debit-bom">4. Débit &amp; BOM</a>
-      <a href="#montage">5. Montage</a>
-      <a href="#galerie">6. Visuels</a>
-    </nav>
-  </header>
-
-  <div class="page-shell">
-    <!-- Sticky Sidebar TOC (Desktop) -->
-    <aside class="sidebar" aria-label="Sommaire du dossier">
-      <nav class="toc">
-        <p class="toc-heading">Sommaire technique</p>
-        <ol class="toc-list">
-          <li><a href="#synthese" class="toc-link active">1. Synthèse &amp; Cadre légal</a></li>
-          <li><a href="#cotes" class="toc-link">2. Cotes &amp; Calculateur 12 pts</a></li>
-          <li><a href="#conception" class="toc-link">3. Conception « Puzzle »</a></li>
-          <li><a href="#debit-bom" class="toc-link">4. Débit bois &amp; Budget BOM</a></li>
-          <li><a href="#montage" class="toc-link">5. Montage &amp; Checklist</a></li>
-          <li><a href="#galerie" class="toc-link">6. Série des 7 visuels</a></li>
-        </ol>
-
-        <div class="toc-card">
-          <p class="toc-card-title">Statut légal France</p>
-          <ul class="mini-checks">
-            <li>Statut <strong>VP conservé</strong> (hors DREAL)</li>
-            <li><strong>Zéro perçage</strong> dans la caisse</li>
-            <li><strong>6 points</strong> de sanglage d'origine</li>
-            <li>Trappes sol &amp; Rang 3 <strong>intacts</strong></li>
-          </ul>
+      <!-- Global Live Progress Card -->
+      <div class="sb-progress-card">
+        <div class="sb-prog-top">
+          <span>Avancement chantier</span>
+          <strong id="sb-progress-pct">0 %</strong>
         </div>
+        <div class="mini-bar"><span id="sb-progress-bar" style="width:0%"></span></div>
+        <p class="sb-cfg-line" id="sb-active-cfg">Option B · OSB3 · ~170 €</p>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="#accueil" class="sb-link active" data-route="accueil">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span class="sb-label">Tableau de bord</span>
+        </a>
+        <a href="#mesures" class="sb-link" data-route="mesures">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>
+          <span class="sb-label">Mesures 12 pts</span>
+          <span class="sb-badge" id="badge-mesures">0/12</span>
+        </a>
+        <a href="#plans" class="sb-link" data-route="plans">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span class="sb-label">Plans &amp; Galerie</span>
+        </a>
+        <a href="#atelier" class="sb-link" data-route="atelier">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span class="sb-label">Tutoriel atelier</span>
+          <span class="sb-badge" id="badge-atelier">0/18</span>
+        </a>
+        <a href="#achats" class="sb-link" data-route="achats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="sb-label">Courses &amp; BOM</span>
+          <span class="sb-badge" id="badge-achats">0/11</span>
+        </a>
+        <a href="#validation" class="sb-link" data-route="validation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="sb-label">Sécurité &amp; Route</span>
+          <span class="sb-badge" id="badge-validation">0/12</span>
+        </a>
       </nav>
+
+      <div class="sb-footer">
+        <p><strong>Statut VP France :</strong> 100 % amovible, zéro perçage, sanglé sur anneaux d'origine.</p>
+      </div>
     </aside>
 
-    <!-- Main Content -->
-    <main id="contenu-principal" class="content">
-
-      <!-- HERO -->
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="pill-row">
-            <span class="pill pill-blue">Renault Grand Scénic 3 · 1.5 dCi</span>
-            <span class="pill pill-green">Version 7 places · 100 % amovible</span>
-            <span class="pill pill-amber">1 seul panneau bois 250 × 125 cm</span>
-          </div>
-          <h1>Aménagement modulaire, ergonomique &amp; petit budget</h1>
-          <p class="hero-lead">
-            Dossier complet prêt pour l'atelier après dépose des 3 sièges de 2ᵉ rangée : plancher plat démontable façon « puzzle » sous moquette acoustique, déploiement sans frottement des 2 sièges de 3ᵉ rangée avec <strong>puits jambes pliées libéré en 15 secondes</strong>, et caissons intégrés dans le creux des pieds préservant les trappes d'origine.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#calculateur">Ouvrir le calculateur 12 points</a>
-            <a class="btn btn-secondary" href="#debit-bom">Configurateur budget &amp; débit</a>
-          </div>
+    <!-- MAIN APP COLUMN -->
+    <div class="app-main">
+      <!-- TOP BAR -->
+      <header class="app-topbar" role="banner">
+        <div class="mobile-brand">
+          <span class="brand-mark sm" aria-hidden="true">GS3</span>
+          <strong>Grand Scénic 3 · Atelier</strong>
         </div>
 
-        <figure class="hero-figure">
-          <button type="button" class="img-trigger" data-lightbox="0" aria-label="Agrandir Visuel 1 — Vue hayon plancher plat complet">
-            <img src="assets/img1_vue_hayon_plancher_plat.jpg" alt="Vue arrière depuis le hayon ouvert d'un Renault Grand Scénic 3 équipé du plancher plat modulaire en moquette anthracite" width="1280" height="720">
-            <span class="zoom-badge">Agrandir</span>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-sync" title="Exporter ou importer vos mesures entre PC et smartphone">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="hide-xs">PC ↔ Mobile</span>
           </button>
-          <figcaption>Visuel 1 — Mode plancher plat complet : 3 tranches modulaires affleurantes, sangles sur anneaux d'origine et accès conservé aux ceintures/rangements.</figcaption>
-        </figure>
-      </section>
-
-      <!-- KPI STRIP -->
-      <section class="kpi-grid" aria-label="Chiffres clés de l'aménagement">
-        <article class="kpi-card">
-          <span class="kpi-label">Poids total estimé</span>
-          <strong class="kpi-value">~32 kg</strong>
-          <span class="kpi-meta">OSB3 15 mm (~26 kg en CP) · <strong>-13 à -22 kg</strong> vs 3 sièges R2 déposés</span>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Budget matériaux (éco)</span>
-          <strong class="kpi-value">152 € – 170 €</strong>
-          <span class="kpi-meta">Option A portes (152 €) · Option B Eurobox (170 €) · Outillage +72 €</span>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Fabrication / Pose</span>
-          <strong class="kpi-value">10–14 h / 5–8 min</strong>
-          <span class="kpi-meta">1 week-end en atelier · Pose ou dépose sans outil à 1 personne</span>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Bascule Rang 3</span>
-          <strong class="kpi-value">15 secondes</strong>
-          <span class="kpi-meta">Retrait indépendant G/D · ~410 mm d'espace jambes pliées</span>
-        </article>
-      </section>
-
-      <!-- SECTION 1 : SYNTHÈSE & LÉGAL -->
-      <section id="synthese" class="section">
-        <div class="section-header">
-          <span class="section-num">01</span>
-          <div>
-            <h2>Synthèse exécutive &amp; Contraintes légales (France)</h2>
-            <p class="section-desc">Points critiques avant le premier coup de scie et règles de conformité VP / Contrôle Technique.</p>
-          </div>
-        </div>
-
-        <div class="callout callout-legal">
-          <h3>Conformité légale France — Statut VP conservé (zéro homologation DREAL)</h3>
-          <div class="legal-grid">
-            <div><strong>100 % amovible sans outil lourd :</strong> considéré comme chargement démontable (pas de passage CTTE/VASP).</div>
-            <div><strong>Zéro modification structurelle :</strong> aucun perçage, soudure ou boulonnage dans la tôle (protection réservoir, faisceaux et anticorrosion).</div>
-            <div><strong>Arrimage obligatoire :</strong> tous les blocs sont verrouillés entre eux et sanglés sur les anneaux d'origine (zéro projectile en freinage d'urgence).</div>
-            <div><strong>Sécurité &amp; CT :</strong> ceintures, ISOFIX, ancrages R2/R3, rétrovision et PTAC (champ F.2 : 2 128–2 230 kg) respectés ; zéro 230 V ni gaz fixe.</div>
-          </div>
-        </div>
-
-        <h3>Les 5 points critiques à vérifier avant le premier coup de scie</h3>
-        <ol class="critical-list">
-          <li>
-            <strong>Console centrale coulissante &amp; recul maximal des sièges avant :</strong>
-            mesurez toujours avec les sièges avant en position conduite reculée et la console coulissante tirée au maximum vers l'arrière pour éviter toute interférence avec <code>M3G</code>, <code>M3D</code> et <code>M3C</code>.
-          </li>
-          <li>
-            <strong>Cinématique réelle des 2 sièges de 3ᵉ rangée :</strong>
-            manipulez les deux sièges avant de tracer le cadre <code>M1</code> ; gardez <strong>15 à 20 mm</strong> de jeu libre (après moquettage) autour des charnières, armatures et sangles de tirage.
-          </li>
-          <li>
-            <strong>Hauteur exacte des rails &amp; étriers de 2ᵉ rangée :</strong>
-            les tasseaux-pieds des trappes <code>M2G</code>/<code>M2D</code> doivent poser <em>entre</em> les rails métalliques (jamais sur les crochets) pour aligner parfaitement le plancher sur le coffre.
-          </li>
-          <li>
-            <strong>Emprise des 2 trappes de sol d'origine (creux des pieds Rang 2) :</strong>
-            elles s'ouvrent vers le haut : les caissons <code>M3G</code>/<code>M3D</code> doivent impérativement être <strong>sans fond fixe</strong> (et en Option B, retirer l'Eurobox suffit à ouvrir la trappe sans démonter le caisson).
-          </li>
-          <li>
-            <strong>Anneaux d'arrimage, trappes latérales &amp; prise 12 V :</strong>
-            repérez les 4 anneaux métalliques du coffre, les trappes latérales (accès feux/cric) et la prise 12 V afin de ménager les échancrures exactes dans les joues de <code>M1</code>.
-          </li>
-        </ol>
-      </section>
-
-      <!-- SECTION 2 : COTES & PROTOCOLE 12 POINTS -->
-      <section id="cotes" class="section">
-        <div class="section-header">
-          <span class="section-num">02</span>
-          <div>
-            <h2>Tableau des cotes de référence &amp; Protocole 12 points</h2>
-            <p class="section-desc">Chaque cote est explicitement étiquetée : aucune mesure n'est inventée au millimètre.</p>
-          </div>
-        </div>
-
-        <div class="badge-legend">
-          <span class="status status-verified">[Vérifié web] Brochure Renault / retours vérifiés</span>
-          <span class="status status-est">[Estimation à valider] Base de débit préliminaire</span>
-          <span class="status status-measure">[À mesurer sur véhicule] Dépend phase / finition</span>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Zone</th>
-                <th>Paramètre dimensionnel</th>
-                <th>Valeur de référence</th>
-                <th>Statut</th>
-                <th>Source / Impact conception</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Largeur entre passages de roues (Y2)</td>
-                <td><strong>1 088 à 1 095 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · fixe la largeur max finie de <code>M1</code> (<strong>1 080 mm</strong>).</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Entrée de coffre (inf. / max / sup. × H)</td>
-                <td><strong>1 036 / 1 087 / 896 × 787 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · passage aisé de tous les panneaux.</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Largeur bandeaux (N2) / coudes (M2) R3</td>
-                <td><strong>1 218 mm / 1 275 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · aisance épaules au Rang 3.</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Longueur coffre derrière Rang 3 déployé (Z4)</td>
-                <td><strong>419 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · permet de ranger <code>M2G</code>/<code>M2D</code> (410 mm) derrière R3 !</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Longueur plancher derrière Rang 2 en place</td>
-                <td><strong>1 074 mm</strong> (à ~1 103 mm)</td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · zone coffre + sièges R3 repliés.</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Hauteur seuil à vide / sous pavillon nu</td>
-                <td><strong>680–689 mm</strong> / <strong>~1 000–1 050 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault &amp; retours aménagements · assise droite possible.</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Encombrement 2 sièges R3 repliés + bande AR</td>
-                <td><strong>~680 × 960 mm</strong> + bande <strong>~180–220 mm</strong></td>
-                <td><span class="status status-est">Estimation à valider</span></td>
-                <td>Fixe la découpe U de <code>M1</code> et la taille de <code>M1G</code>/<code>M1D</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>1. Coffre / R3</strong></td>
-                <td>Jeu cinématique de bascule autour des sièges R3</td>
-                <td><strong>+15–20 mm</strong> (AV/AR) · <strong>+10–15 mm</strong> (lat.)</td>
-                <td><span class="status status-measure">À mesurer</span></td>
-                <td>À valider siège en mouvement pour zéro frottement moquette.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Jambes R3 / R2</strong></td>
-                <td>Longueur totale seuil → sièges AV (Z2, R2 déposé)</td>
-                <td><strong>1 900 à 1 963 mm</strong> (~2 050 avancés)</td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault (2 847 mm siège passager en tablette).</td>
-              </tr>
-              <tr>
-                <td><strong>2. Jambes R3 / R2</strong></td>
-                <td>Longueur utile en position de conduite reculée</td>
-                <td><strong>~1 740 à 1 820 mm</strong> (base 1 760 mm)</td>
-                <td><span class="status status-est">Estimation à valider</span></td>
-                <td>Somme <code>920 + 410 + 430 = 1 760 mm</code> roulables.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Jambes R3 / R2</strong></td>
-                <td>Largeur coudes (M1) / bandeaux (N1) R2 (7P)</td>
-                <td><strong>1 484 mm / 1 417 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · largeur utile au sol ~1 240–1 320 mm <em>[Est.]</em>.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Jambes R3 / R2</strong></td>
-                <td>Rayon aux genoux d'origine au Rang 3</td>
-                <td><strong>128 mm</strong></td>
-                <td><span class="status status-verified">Vérifié web</span></td>
-                <td>Brochure Renault · notre puits libéré offre <strong>~410 mm</strong> (×3).</td>
-              </tr>
-              <tr>
-                <td><strong>2. Jambes R3 / R2</strong></td>
-                <td>Dénivelé rails Rang 2 sous niveau coffre Z₀</td>
-                <td><strong>~25 à 55 mm</strong></td>
-                <td><span class="status status-measure">À mesurer</span></td>
-                <td>Définit la hauteur des tasseaux-pieds sous <code>M2G</code>/<code>M2D</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>3. Creux pieds R2</strong></td>
-                <td>Profondeur creux (marche R2 → glissières AV)</td>
-                <td><strong>~360 à 420 mm</strong></td>
-                <td><span class="status status-est">Estimation à valider</span></td>
-                <td>Dimensionne le corps des caissons <code>M3G</code>/<code>M3D</code> (~380 mm).</td>
-              </tr>
-              <tr>
-                <td><strong>3. Creux pieds R2</strong></td>
-                <td>Hauteur creux (trappes sol → plancher coffre Z₀)</td>
-                <td><strong>~185 à 220 mm</strong></td>
-                <td><span class="status status-est">Estimation à valider</span></td>
-                <td>Détermine hauteur parois (~190 mm) et Eurobox H 170 vs H 120.</td>
-              </tr>
-              <tr>
-                <td><strong>3. Creux pieds R2</strong></td>
-                <td>Emprise 2 trappes sol origine &amp; console coulissante</td>
-                <td><strong>~280 × 300 mm</strong> · course console variable</td>
-                <td><span class="status status-measure">À mesurer</span></td>
-                <td>Détermine le fond ouvert de <code>M3</code> et la largeur de <code>M3C</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>4. Hauteur finie</strong></td>
-                <td>Surépaisseur du plancher modulaire vs Z₀</td>
-                <td><strong>+21 mm</strong> (3 mousse + 15 bois + 3 moquette)</td>
-                <td><span class="status status-est">Estimation à valider</span></td>
-                <td>Quasi affleurant au seuil · ~980–1 030 mm restants sous pavillon.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- INTERACTIVE 12-POINT CALCULATOR -->
-        <div id="calculateur" class="tool-panel">
-          <div class="tool-panel-head">
-            <div>
-              <h3>Calculateur d'atelier — Protocole de prise de cotes en 12 points</h3>
-              <p>Saisissez vos mesures réelles (en mm) relevées dans votre Grand Scénic 3 : vos cotes de découpe se mettent à jour instantanément et sont sauvegardées sur votre appareil.</p>
-            </div>
-            <div class="tool-panel-btns">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-cuts">Copier mes cotes</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-dims">Réinitialiser</button>
-            </div>
-          </div>
-
-          <div class="calc-layout">
-            <div class="calc-inputs">
-              <div class="field-group">
-                <label for="p1"><strong>P1</strong> — Largeur entrée basse hayon <small>(repère seuil plastique)</small></label>
-                <input type="number" id="p1" value="1036" min="900" max="1200" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p2"><strong>P2</strong> — Largeur min. entre passages de roues <small>(à Z₀ + 25 mm)</small></label>
-                <input type="number" id="p2" value="1088" min="950" max="1200" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p3"><strong>P3</strong> — Bande seuil hayon → bord AR sièges R3 repliés</label>
-                <input type="number" id="p3" value="235" min="100" max="350" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p4"><strong>P4</strong> — Largeur cumulée des 2 sièges R3 repliés <small>(avec jeu bascule)</small></label>
-                <input type="number" id="p4" value="950" min="800" max="1050" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p5"><strong>P5</strong> — Distance seuil hayon → bord AV assise R3 déployée</label>
-                <input type="number" id="p5" value="920" min="750" max="1100" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p6"><strong>P6</strong> — Longueur zone rails R2 (ligne P5 → décroché creux pieds)</label>
-                <input type="number" id="p6" value="410" min="300" max="550" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p7"><strong>P7</strong> — Dénivelé sous règle Z₀ jusqu'au sol entre rails R2</label>
-                <input type="number" id="p7" value="45" min="15" max="90" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p8"><strong>P8</strong> — Profondeur creux pieds (marche R2 → glissières AV reculées)</label>
-                <input type="number" id="p8" value="400" min="280" max="500" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p9"><strong>P9</strong> — Hauteur creux pieds (couvercle trappe sol → règle Z₀)</label>
-                <input type="number" id="p9" value="193" min="130" max="280" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p10"><strong>P10</strong> — Largeur utile entre seuils portières AR (au niveau Z₀)</label>
-                <input type="number" id="p10" value="1250" min="1100" max="1400" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p11"><strong>P11</strong> — Largeur libre à laisser pour console centrale coulissante</label>
-                <input type="number" id="p11" value="200" min="0" max="320" step="1">
-              </div>
-              <div class="field-group">
-                <label for="p12"><strong>P12</strong> — Distance entre anneaux d'arrimage AR coffre (repère encoches)</label>
-                <input type="number" id="p12" value="980" min="750" max="1100" step="1">
-              </div>
-            </div>
-
-            <div class="calc-results" aria-live="polite">
-              <h4>Vos cotes de découpe bois recalculées (jeux moquette inclus)</h4>
-              <div class="result-grid" id="calc-output">
-                <!-- Populated dynamically by app.js -->
-              </div>
-              <div class="alerts-stack" id="calc-alerts">
-                <!-- Dynamic alerts populated by app.js -->
-              </div>
-            </div>
-          </div>
-
-          <details class="accordion">
-            <summary>Méthode du gabarit en carton (marges de jeu obligatoires)</summary>
-            <div class="accordion-body">
-              <ol>
-                <li>Assemblez au ruban adhésif papier 3 grands cartons rigides (double cannelure de récupération) pour couvrir séparément <code>M1</code>, <code>M2</code> et <code>M3</code>.</li>
-                <li><strong>Astuce du compas / cale pour les passages de roues :</strong> plaquez une cale bois de 50 mm le long de la garniture courbe avec un marqueur en appui au bout pour reporter le profil exact sur le carton.</li>
-                <li><strong>Test cinématique sur carton :</strong> avant de toucher le bois, déployez et repliez les 2 sièges Rang 3 <em>avec le gabarit carton M1 en place</em>.</li>
-                <li><strong>Retraits à appliquer avant traçage bois :</strong>
-                  <ul>
-                    <li><strong>-4 à -5 mm</strong> sur tout le pourtour contre garnitures plastiques (absorbe 3 mm de moquette + dilatation + dépose sans rayure).</li>
-                    <li><strong>-3 à -4 mm</strong> entre chants de panneaux adjacents (contact moquette sur moquette souple, zéro grincement).</li>
-                    <li><strong>+15 à +20 mm</strong> de jeu libre autour des armatures mobiles Rang 3 (avant/arrière) et <strong>+10 à +15 mm</strong> sur les flancs.</li>
-                  </ul>
-                </li>
-              </ol>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- SECTION 3 : CONCEPTION MODULAIRE -->
-      <section id="conception" class="section">
-        <div class="section-header">
-          <span class="section-num">03</span>
-          <div>
-            <h2>Conception détaillée de l'aménagement « Puzzle »</h2>
-            <p class="section-desc">Découpage en 3 tranches / 7 pièces légères, traitement anti-bruit, cinématique Rang 3 et rangements creux des pieds.</p>
-          </div>
-        </div>
-
-        <h3>3.1 Architecture en 7 éléments maniables (≤ 6 kg pièce)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Module</th>
-                <th>Zone</th>
-                <th>Cotes réf. (mm)</th>
-                <th>Poids est.</th>
-                <th>Fonction mécanique &amp; modularité</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>M1</strong> (Cadre en U)</td>
-                <td>Zone 1 (Coffre / R3)</td>
-                <td><code>920 × 1 080</code></td>
-                <td>~4,8 kg</td>
-                <td>Ceinture les 2 sièges R3 sans poutrelle centrale fragile ; sanglé aux anneaux AR.</td>
-              </tr>
-              <tr>
-                <td><strong>M1G &amp; M1D</strong></td>
-                <td>Zone 1 (Sièges R3)</td>
-                <td><code>675 × 475</code> (×2)</td>
-                <td>~3,2 kg / pce</td>
-                <td>Couvercles indépendants posés sur le dos rigide des sièges R3 (via mousse 3 mm) + boucle de tirage.</td>
-              </tr>
-              <tr>
-                <td><strong>M2G &amp; M2D</strong></td>
-                <td>Zone 2 (Jambes R3)</td>
-                <td><code>600 × 410</code> (×2)</td>
-                <td>~2,8 kg / pce</td>
-                <td><strong>Demi-trappes « jambes pliées »</strong> à pieds intégrés. Amovibles en 10 s, rangeables derrière R3.</td>
-              </tr>
-              <tr>
-                <td><strong>M3G &amp; M3D</strong></td>
-                <td>Zone 3 (Creux pieds)</td>
-                <td><code>515 × 430 × H 190</code> (×2)</td>
-                <td>~5,8 kg / pce</td>
-                <td>Caissons porteurs à fond ouvert (accès trappes d'origine) + trappes supérieures sur charnières piano.</td>
-              </tr>
-              <tr>
-                <td><strong>M3C</strong> (Pont)</td>
-                <td>Zone 3 (Centre)</td>
-                <td><code>200 × 430</code></td>
-                <td>~1,0 kg</td>
-                <td>Relie <code>M3G</code> et <code>M3D</code> sur feuillures ; amovible selon la position de la console coulissante.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h4>Emboîtement sans affaissement</h4>
-            <p>Un tasseau sapin <code>27 × 27 mm</code> déborde de <strong>25 mm</strong> sous le bord arrière de <code>M3G/M3D/M3C</code> (feuillure continue supportant <code>M2</code>). Un tasseau mi-bois sous <code>M2G</code> soutient le chant de <code>M2D</code>. Les joues latérales de <code>M1</code> sont renforcées en sous-face aux angles arrière.</p>
-          </article>
-          <article class="feature-card">
-            <h4>Verrouillage &amp; traitement « Zéro rossignol »</h4>
-            <p><strong>Loquets plats / grenouillères</strong> verrouillent <code>M3 ↔ M2</code>, <code>M2G ↔ M2D</code> et <code>M2 ↔ M1</code>. La moquette acoustique est <strong>rabattue de 15–20 mm</strong> sous chaque chant et agrafée ; un <strong>joint mousse EPDM 5 mm</strong> isole chaque point d'appui bois/plastique/tôle.</p>
-          </article>
-        </div>
-
-        <h3>3.2 Gestion des 2 sièges de 3ᵉ rangée &amp; espace « Jambes pliées »</h3>
-        <figure class="wide-figure">
-          <button type="button" class="img-trigger" data-lightbox="5" aria-label="Agrandir la coupe longitudinale cinématique">
-            <img src="assets/coupe_longitudinale_cinematique.png" alt="Coupe longitudinale comparant le mode plancher plat complet et le mode siège Rang 3 déployé avec puits jambes pliées libéré" width="1600" height="1060" loading="lazy">
-            <span class="zoom-badge">Agrandir le schéma</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print" title="Imprimer cette vue en PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span class="hide-xs">Imprimer</span>
           </button>
-          <figcaption>Coupe longitudinale — En haut : plancher 100 % coplanaire (+21 mm au-dessus du seuil). En bas : retrait de M1G + M2G en 15 s libérant ~410–460 mm pour les jambes pliées.</figcaption>
-        </figure>
-
-        <ul class="detail-bullets">
-          <li><strong>Bascule indépendante 1 ou 2 places :</strong> déployez uniquement le siège Rang 3 gauche (en retirant <code>M1G</code> + <code>M2G</code>) tout en conservant le côté droit en plancher plat continu pour un chargement long !</li>
-          <li><strong>Zéro traverse dans les tibias :</strong> les 2 tasseaux-pieds étant vissés <em>sous</em> chaque demi-trappe <code>M2G</code>/<code>M2D</code>, ils partent avec la dalle lors du retrait. Un simple tapis souple déroulé sur les rails Rang 2 protège les chaussures.</li>
-          <li><strong>Rives chanfreinées anti-accroc :</strong> chants intérieurs de <code>M1</code> chanfreinés à 45° avant collage de la moquette, avec jeu périphérique de 15–20 mm pour ne jamais coincer l'armature ni la sangle de tirage Renault.</li>
-          <li><strong>Rangement intégré dans le coffre résiduel :</strong> la profondeur de <code>M2G</code>/<code>M2D</code> (<strong>410 mm</strong>) est volontairement inférieure aux <strong>419 mm</strong> du coffre derrière Rang 3 : les panneaux retirés se rangent et se sanglent directement derrière les dossiers.</li>
-        </ul>
-
-        <h3>3.3 Meubles creux des pieds (Rang 2) : Option A vs Option B</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Critère</th>
-                <th>Option A — Portes latérales + trappes sup.</th>
-                <th>Option B — Portique ouvert + Eurobox + trappes sup. <span class="status status-verified">Recommandée</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Structure</strong></td>
-                <td>3 parois fixes + porte battante <code>345 × 160 mm</code> sur charnière piano + loquet anti-ouverture en virage + plinthe basse 20 mm.</td>
-                <td>3 parois fixes + ouverture latérale totale + tasseaux guides + sangle rapide anti-sortie en virage.</td>
-              </tr>
-              <tr>
-                <td><strong>Rangement utile</strong></td>
-                <td>Volume brut maximal (~32 L/côté), compartimentable avec chutes.</td>
-                <td><strong>1 bac Eurobox 40 × 30 × H 17 cm</strong> (ou H 12 cm si P9 &lt; 190 mm) de chaque côté, orienté 30 cm dans le sens AV/AR.</td>
-              </tr>
-              <tr>
-                <td><strong>Accès trappes sol d'origine</strong></td>
-                <td>Déclipser la sangle du caisson et le soulever (10 s) pour ouvrir la trappe.</td>
-                <td><strong>Instantané (3 s) sans démonter le caisson :</strong> tirez l'Eurobox, le fond ouvert donne accès direct à la trappe d'origine !</td>
-              </tr>
-              <tr>
-                <td><strong>Risque blocage portière</strong></td>
-                <td>À vérifier selon le galbe du panneau/vide-poche de portière AR.</td>
-                <td><strong>Nul</strong> : aucune porte battante, caisses emportables à la maison.</td>
-              </tr>
-              <tr>
-                <td><strong>Budget matériaux (OSB3)</strong></td>
-                <td><strong>~152 €</strong> (la moins chère, portes taillées dans les chutes).</td>
-                <td><strong>~170 €</strong> (+24 € pour 2 Eurobox, -6 € quincaillerie de portes).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 4 : PLAN DE DÉBIT & BOM INTERACTIF -->
-      <section id="debit-bom" class="section">
-        <div class="section-header">
-          <span class="section-num">04</span>
-          <div>
-            <h2>Plan de débit bois, Nomenclature (BOM) &amp; Budget éco</h2>
-            <p class="section-desc">Tout l'aménagement tient dans 1 seul panneau standard 2 500 × 1 250 mm (compatible 2 440 × 1 220 mm).</p>
-          </div>
-        </div>
-
-        <figure class="wide-figure">
-          <button type="button" class="img-trigger" data-lightbox="4" aria-label="Agrandir le plan de débit 2500 x 1250 mm">
-            <img src="assets/plan_debit_bois_2500x1250.png" alt="Plan de débit 2D optimisé sur un seul panneau bois de 2500 par 1250 mm montrant toutes les pièces et moins de 13 pourcent de chutes" width="1600" height="920" loading="lazy">
-            <span class="zoom-badge">Agrandir le plan de débit</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" aria-label="Changer de thème clair ou sombre" title="Thème clair / sombre">
+            <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           </button>
-          <figcaption>Plan de débit sur 1 seul panneau 2 500 × 1 250 mm (ép. 15 mm, trait de scie 3 mm) · ~87 % d'utilisation. Faites réaliser les 6 coupes transversales en magasin pour tout transporter dans le Scénic.</figcaption>
-        </figure>
-
-        <!-- INTERACTIVE BOM CONFIGURATOR -->
-        <div class="tool-panel">
-          <div class="tool-panel-head">
-            <div>
-              <h3>Configurateur de liste de courses (BOM) &amp; Budget</h3>
-              <p>Choisissez vos options et cochez les articles au fur et à mesure de vos achats en magasin (GSB France).</p>
-            </div>
-            <div class="budget-pill-box" aria-live="polite">
-              <div class="budget-stat">
-                <span>Budget estimé</span>
-                <strong id="bom-total-price">152 €</strong>
-              </div>
-              <div class="budget-stat">
-                <span>Poids estimé</span>
-                <strong id="bom-total-weight">~32 kg</strong>
-              </div>
-              <div class="budget-stat">
-                <span>Achats cochés</span>
-                <strong id="bom-checked-count">0 / 10</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="config-bar" role="group" aria-label="Options de configuration du budget">
-            <div class="seg-group">
-              <span class="seg-label">Rangement Rang 2 :</span>
-              <div class="seg-buttons">
-                <button type="button" class="seg-btn active" data-opt="storage" data-val="A">Option A · Portes</button>
-                <button type="button" class="seg-btn" data-opt="storage" data-val="B">Option B · Eurobox</button>
-              </div>
-            </div>
-            <div class="seg-group">
-              <span class="seg-label">Panneau 15 mm :</span>
-              <div class="seg-buttons">
-                <button type="button" class="seg-btn active" data-opt="wood" data-val="osb">OSB3 (~22 €)</button>
-                <button type="button" class="seg-btn" data-opt="wood" data-val="cp">Contreplaqué (~47 €)</button>
-              </div>
-            </div>
-            <label class="toggle-check">
-              <input type="checkbox" id="toggle-tools">
-              <span>Inclure l'outillage neuf premier prix (+72 €)</span>
-            </label>
-          </div>
-
-          <div class="table-wrap">
-            <table id="bom-table">
-              <thead>
-                <tr>
-                  <th class="col-check">Fait</th>
-                  <th>Catégorie</th>
-                  <th>Désignation &amp; spécification</th>
-                  <th>Enseignes conseillées</th>
-                  <th class="col-price">Prix est.</th>
-                </tr>
-              </thead>
-              <tbody id="bom-tbody">
-                <!-- Populated dynamically by app.js -->
-              </tbody>
-            </table>
-          </div>
         </div>
-      </section>
+      </header>
 
-      <!-- SECTION 5 : MONTAGE, ARRIMAGE & CHECKLIST -->
-      <section id="montage" class="section">
-        <div class="section-header">
-          <span class="section-num">05</span>
-          <div>
-            <h2>Guide de montage, d'arrimage &amp; Checklist de validation</h2>
-            <p class="section-desc">Ordre d'assemblage en atelier, schéma des 6 points de sanglage et contrôles avant première route.</p>
-          </div>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-tag">Étape 1</span>
-            <h4>Mesures &amp; gabarits carton</h4>
-            <p>Déposez les 3 sièges R2, relevez <code>P1–P12</code> dans le calculateur ci-dessus, découpez vos gabarits carton et testez le déploiement des sièges R3 avant toute découpe bois.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-tag">Étape 2</span>
-            <h4>Débit GSB &amp; chanfreins</h4>
-            <p>Faites couper les 6 bandes droites en magasin. Sciez l'évidement en U de <code>M1</code> (récupérant <code>M1G/M1D</code>) et les trappes supérieures de <code>M3</code>. Chanfreinez tous les chants à 45°.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-tag">Étape 3</span>
-            <h4>Montage &amp; essai à blanc</h4>
-            <p>Assemblez <code>M3G/M3D</code> sur tasseaux, vissez les feuillures et les pieds de <code>M2</code>. Testez tout à blanc dans le Scénic (planéité, sièges AV, console, trappes sol, bascule R3).</p>
-          </article>
-          <article class="step-card">
-            <span class="step-tag">Étape 4</span>
-            <h4>Moquettage &amp; mousse EPDM</h4>
-            <p>Double encollage néoprène <strong>haute température ≥ 70 °C</strong>, rabats de 15–20 mm agrafés en sous-face, bandes mousse EPDM 5 mm sous chaque appui.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-tag">Étape 5</span>
-            <h4>Pose &amp; sanglage (5–8 min)</h4>
-            <p>Glissez <code>M3G/M3D</code> par les portes AR → pont <code>M3C</code> → sanglez → posez <code>M1</code> par le hayon → sanglez → verrouillez <code>M2G/M2D</code> → posez <code>M1G/M1D</code>.</p>
-          </article>
-        </div>
-
-        <h3>Schéma des 6 points d'arrimage obligatoires (zéro perçage)</h3>
-        <pre class="ascii-diagram" aria-label="Schéma des 6 points de sanglage vers les anneaux d'origine">   [ SIÈGE AV G ]        [ CONSOLE ]        [ SIÈGE AV D ]
-  ┌──────────────────┐   ┌─────────┐   ┌──────────────────┐
-  │  M3G (Caisson G) ├───┤   M3C   ├───┤  M3D (Caisson D) │
-  │  ● Sangle AV-G ──┼───┼─────────┼───┼── Sangle AV-D ●  │  ◄─ Bouclées sur barres d'ancrage
-  └────────┬─────────┘   └─────────┘   └─────────┬────────┘     acier avant Rang 2 (d'origine)
-           │ [Loquet]     [Loquet]     [Loquet]  │
-  ┌────────┴───────────────┬─────────────────────┴────────┐
-  │    M2G (Jambes G)      │      M2D (Jambes D)          │  ◄─ Verrouillées sur feuillure M3
-  │   (amovible 10 s)      │     (amovible 10 s)          │     + loquets latéraux sur M1
-  └────────┬───────────────┴─────────────────────┬────────┘
-     ● A3 (Anneau coffre AVG)               (Anneau coffre AVD) A4 ●
-  ┌──┴─────┬───────────────────┬─────────────────┬────────┴──┐
-  │ Joue   │   M1G (Siège R3)  │  M1D (Siège R3) │   Joue    │  ◄─ Sangles tendues reliant
-  │  M1    │  (emboîtée +      │  (emboîtée +    │    M1     │     M3 → A3/A4 et M1 → A1/A2
-  │        │   butée arrière)  │   butée arrière)│           │
-  │        └───────────────────┴─────────────────┘           │
-  │  ● A1 (Anneau coffre ARG)         (Anneau coffre ARD) A2 ●
-  └────────────────────── HAYON / SEUIL ─────────────────────┘</pre>
-
-        <!-- INTERACTIVE CHECKLIST -->
-        <div class="tool-panel">
-          <div class="tool-panel-head">
-            <div>
-              <h3>Checklist de validation avant première route</h3>
-              <p>Cochez chaque point vérifié sur votre véhicule avant le premier départ.</p>
-            </div>
-            <div class="progress-wrap">
-              <span id="checklist-label">0 / 10 validés</span>
-              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="checklist-bar-track">
-                <div class="progress-fill" id="checklist-bar-fill"></div>
-              </div>
-            </div>
-          </div>
-
-          <ul class="checklist" id="validation-checklist">
-            <li><label><input type="checkbox" data-chk="c1"> <span><strong>Arrimage caissons AV :</strong> secouer <code>M3G</code> et <code>M3D</code> — jeu nul, sangles tendues sans frotter d'arête vive.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c2"> <span><strong>Arrimage cadre AR :</strong> <code>M1</code> bloqué aux anneaux coffre <code>A1/A2</code>, loquets inter-panneaux verrouillés.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c3"> <span><strong>Retenue bacs / portes :</strong> loquets de portes (Option A) ou sangles devant Eurobox (Option B) verrouillés.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c4"> <span><strong>Essai dynamique anti-bruit :</strong> 10 min sur route dégradée et dos-d'âne — aucun grincement ni claquement.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c5"> <span><strong>Ouvrants &amp; sièges avant :</strong> fermeture fluide hayon + 2 portes AR ; recul sièges AV et console coulissante libres.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c6"> <span><strong>Cinématique Rang 3 :</strong> déploiement fluide des 2 sièges, clic de verrouillage audible, zéro arrachement de moquette.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c7"> <span><strong>Test jambes pliées &amp; stockage :</strong> assise réelle d'un adulte au Rang 3 concluante ; <code>M1G/M2G</code> retirées et sanglées dans le coffre.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c8"> <span><strong>Ceintures &amp; ISOFIX :</strong> boucles et enrouleurs Rang 2 &amp; Rang 3 libres et parfaitement fonctionnels.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c9"> <span><strong>Accès secours &amp; origine :</strong> trappes sol Rang 2, trappes latérales coffre (feux/cric), kit crevaison et prise 12 V accessibles.</span></label></li>
-            <li><label><input type="checkbox" data-chk="c10"> <span><strong>Conformité VP :</strong> rétrovision dégagée, PTAC (F.2) respecté, zéro perçage, aucun équipement 230 V ou gaz fixe.</span></label></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 6 : GALERIE DES 7 VISUELS -->
-      <section id="galerie" class="section">
-        <div class="section-header">
-          <span class="section-num">06</span>
-          <div>
-            <h2>Série des 7 visuels cohérents &amp; Plans CAD</h2>
-            <p class="section-desc">Cliquez sur n'importe quelle image pour l'ouvrir en plein écran. Les 4 vues complémentaires disposent de prompts prêts à copier, verrouillés sur le Visuel 1.</p>
-          </div>
-        </div>
-
-        <div class="gallery-grid">
-          <!-- Visuel 1 -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="0" aria-label="Agrandir Visuel 1">
-              <img src="assets/img1_vue_hayon_plancher_plat.jpg" alt="Visuel 1 — Vue hayon ouvert plancher plat complet" width="1280" height="720" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-done">Visuel 1 · Généré</span>
-              <h4>Vue arrière hayon ouvert (plancher plat complet)</h4>
-              <p>Découpage exact en 3 zones, moquette anthracite, tablettes aviation avant, sangles sur anneaux chrome d'origine.</p>
-            </figcaption>
-          </figure>
-
-          <!-- Visuel 1 bis -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="1" aria-label="Agrandir Visuel 1 bis angle 3/4">
-              <img src="assets/img1_vue_hayon_3q.jpg" alt="Variante angle 3/4 arrière hayon ouvert" width="1280" height="720" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-done">Visuel 1 bis · Angle 3/4</span>
-              <h4>Variante 3/4 arrière depuis le hayon levé</h4>
-              <p>Perspective d'entrée par le coffre montrant l'affleurement au seuil et les sangles de tirage des trappes R3.</p>
-            </figcaption>
-          </figure>
-
-          <!-- Visuel 3 -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="2" aria-label="Agrandir Visuel 3 vue éclatée 3D">
-              <img src="assets/img3_vue_eclatee_puzzle.jpg" alt="Visuel 3 — Vue éclatée 3D de l'assemblage puzzle" width="1280" height="720" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-done">Visuel 3 · Généré</span>
-              <h4>Vue éclatée 3D de l'assemblage « puzzle »</h4>
-              <p>Principe de superposition par couches : caisse nue + R3 repliés, caissons bois clair + sangles, dalles moquettées à tasseaux. <em>(Note : en réalité, seuls les caissons AV M3 existent ; l'arrière reste fin à +21 mm.)</em></p>
-            </figcaption>
-          </figure>
-
-          <!-- Visuel 7 -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="3" aria-label="Agrandir Visuel 7 plan technique 2D">
-              <img src="assets/img7_plan_technique_2d.png" alt="Visuel 7 — Plan technique 2D vue de dessus cotée" width="1600" height="1020" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-done">Visuel 7 · Plan CAD 2D</span>
-              <h4>Plan technique 2D (vue de dessus cotée)</h4>
-              <p>Découpage des 7 modules, passages de roues (1 088 mm), trappes sol d'origine, jeux bascule R3 et 6 points d'arrimage.</p>
-            </figcaption>
-          </figure>
-
-          <!-- Bonus Plan débit -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="4" aria-label="Agrandir Plan de débit bois">
-              <img src="assets/plan_debit_bois_2500x1250.png" alt="Plan de débit 2D optimisé sur 1 panneau 2500 par 1250 mm" width="1600" height="920" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-bonus">Plan CAD · Débit bois</span>
-              <h4>Plan de débit optimisé (2 500 × 1 250 mm)</h4>
-              <p>Toutes les pièces dans 1 seul panneau ép. 15 mm (traits de scie 3 mm inclus, ≤ 13 % de chutes).</p>
-            </figcaption>
-          </figure>
-
-          <!-- Bonus Coupe cinématique -->
-          <figure class="gallery-card">
-            <button type="button" class="img-trigger" data-lightbox="5" aria-label="Agrandir Coupe longitudinale cinématique">
-              <img src="assets/coupe_longitudinale_cinematique.png" alt="Coupe longitudinale mode plancher plat vs siège Rang 3 déployé" width="1600" height="1060" loading="lazy">
-              <span class="zoom-badge">Plein écran</span>
-            </button>
-            <figcaption>
-              <span class="vis-tag vis-bonus">Plan CAD · Cinématique</span>
-              <h4>Coupe longitudinale Rang 3 &amp; Jambes pliées</h4>
-              <p>Comparaison directe du mode plancher plat et du déploiement R3 avec rangement des dalles dans les 419 mm arrière.</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Prompts for Visuals 2, 4, 5, 6 -->
-        <div class="prompts-section">
-          <h3>Prompts photoréalistes verrouillés sur le Visuel 1 (Vues 2, 4, 5 &amp; 6)</h3>
-          <p class="section-desc">Le quota horaire du générateur photo ayant été atteint après les visuels 1 et 3, utilisez ces 4 prompts prêts à l'emploi en joignant <strong>Visuel 1</strong> (<a href="assets/img1_vue_hayon_plancher_plat.jpg" download>télécharger ici</a>) comme image de référence dans Imagen / Nano Banana / Flux / Midjourney.</p>
-
-          <div class="prompt-grid">
-            <article class="prompt-card">
-              <div class="prompt-head">
-                <div>
-                  <span class="vis-tag vis-prompt">Visuel 2 · Prompt prêt</span>
-                  <h4>Gros plan 2 sièges Rang 3 (1 déployé, 1 replié + puits jambes)</h4>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm btn-copy-prompt" data-target="prompt-2">Copier</button>
-              </div>
-              <pre id="prompt-2">Photorealistic DSLR close-up interior photograph (16:9), matching the exact same silver-grey Renault Grand Scénic 3 (7-seater) dark anthracite interior, natural overcast daylight, and dark charcoal automotive acoustic carpet as the reference image. View from the open rear side/tailgate three-quarter angle focusing on the two 3rd-row trunk seats: the LEFT 3rd-row dark grey fabric seat is fully deployed upright with headrest raised and seatbelt clear, while the RIGHT 3rd-row seat remains folded flat cleanly concealed beneath its flush dark charcoal carpeted cover hatch with a small black webbing pull-tab. Around the deployed left 3rd-row seat base, clearly show the 15-20 mm pivot clearance gap with neatly chamfered, dark-carpet-wrapped edges of the rear U-frame (no rubbing or pinched fabric). Crucially, directly in front of the deployed left 3rd-row seat cushion, the left middle removable floor hatch has been taken out, exposing a deep open leg-well space (~41 cm deep) lined with a neat dark rubber protective mat over the original floor rails, clearly providing ample room for a passenger's folded legs and feet, while the right half of the floor remains completely flat and closed. Clean light-wood rabbet overlap edge subtly visible only on the exposed vertical lip of the open leg-well recess. Strictly no text, no labels, no arrows, no watermarks.</pre>
-            </article>
-
-            <article class="prompt-card">
-              <div class="prompt-head">
-                <div>
-                  <span class="vis-tag vis-prompt">Visuel 4 · Prompt prêt</span>
-                  <h4>Portière arrière ouverte — Creux des pieds (Option A portes)</h4>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm btn-copy-prompt" data-target="prompt-4">Copier</button>
-              </div>
-              <pre id="prompt-4">Photorealistic DSLR photograph (16:9), matching the exact same silver-grey Renault Grand Scénic 3 (7-seater) dark anthracite interior trim, dark charcoal acoustic carpet floor, and neutral overcast natural daylight as the reference image. View looking straight in through the wide-open rear left passenger door into the Row 2 footwell area directly behind the driver's front seat (front seat comfortably reclined in normal driving position with clear gap, completely unobstructed). Built neatly inside the footwell under the flush dark charcoal carpeted flat floor sits an integrated DIY wooden storage cabinet whose outer frame matches the dark charcoal carpet. Its side hinged door (mounted on a slim zinc piano hinge with a small matte black push-lock latch) is swung cleanly open toward the viewer, revealing clean light natural birch/OSB wood interior walls neatly storing rolled black tie-down straps, a compact socket tool roll, work gloves, and a first-aid pouch, with an open bottom frame hint showing preservation of the car's original floor storage trap underneath. Clean crisp DIY craftsmanship, authentic door sill and B-pillar details. Strictly no text, no labels, no watermarks.</pre>
-            </article>
-
-            <article class="prompt-card">
-              <div class="prompt-head">
-                <div>
-                  <span class="vis-tag vis-prompt">Visuel 5 · Prompt prêt</span>
-                  <h4>Portière arrière ouverte — Creux des pieds (Option B Eurobox)</h4>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm btn-copy-prompt" data-target="prompt-5">Copier</button>
-              </div>
-              <pre id="prompt-5">Photorealistic DSLR photograph (16:9), exact same camera angle, open rear left passenger door framing, silver-grey Renault Grand Scénic 3 dark anthracite interior, front driver seat position, and neutral natural daylight as Visual 4 and the reference image. Instead of a hinged cabinet door, the integrated DIY structural wooden portal beneath the flush dark charcoal carpeted flat floor is completely open on the side, lined inside with neat light natural plywood/OSB walls and low wooden guide rails. A sturdy dark grey industrial polypropylene 40x30x17 cm Eurobox storage crate (open handles, neatly filled with orange/black tie-down straps, compact camping gear, and hand tools) is slid halfway out smoothly through the open rear door opening, with an unclipped black safety retention strap resting neatly to the side, revealing the car's original OEM floor storage hatch visible directly underneath the open-bottom wooden portal. Clean realistic lighting and textures. Strictly no text, no brand logos, no labels, no watermarks.</pre>
-            </article>
-
-            <article class="prompt-card">
-              <div class="prompt-head">
-                <div>
-                  <span class="vis-tag vis-prompt">Visuel 6 · Prompt prêt</span>
-                  <h4>Vue de dessus — Trappes supérieures ouvertes (double fond)</h4>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm btn-copy-prompt" data-target="prompt-6">Copier</button>
-              </div>
-              <pre id="prompt-6">Photorealistic DSLR high-angle top-down interior photograph (16:9), matching the exact same Renault Grand Scénic 3 dark anthracite cabin, folding aviation trays on the backs of the two front seats, dark charcoal acoustic carpet flat floor, and neutral natural daylight as the reference image. Camera positioned inside the rear cabin looking steeply downward toward the front section of the modular flat floor right behind the two front seats and sliding center console. Both rectangular top-access floor hatches (left and right above the Row 2 footwell boxes) are swung open upward on discreet slim silver steel piano hinges along their front edges, each fitted with a small black woven nylon pull-loop tab. Inside the two open compartments, clean raw light-wood birch/OSB interior partitions are revealed, neatly organized with folded microfiber cloths, jumper cables, a compact air compressor, and neatly coiled black ratchet straps, while the rest of the modular floor behind them stays flush and dark charcoal carpeted. Realistic natural shadows and carpet weave. Strictly no text, no labels, no watermarks.</pre>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p>Dossier technique DIY — Renault Grand Scénic 3 1.5 dCi (7 places) · Conçu pour un usage 100 % amovible respectant le statut VP (France). Vérifiez toujours vos mesures sur véhicule avant découpe.</p>
-      </footer>
-    </main>
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="view-root" class="view-container" tabindex="-1"></main>
+    </div>
   </div>
 
-  <!-- Native HTML5 Dialog Lightbox -->
-  <dialog id="lightbox" class="lightbox" aria-label="Visionneuse d'image plein écran">
-    <div class="lightbox-inner">
-      <div class="lightbox-bar">
-        <span id="lightbox-caption" class="lightbox-caption"></span>
-        <div class="lightbox-controls">
-          <button type="button" class="btn btn-ghost btn-sm" id="lb-prev" aria-label="Image précédente">◀ Préc.</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="lb-next" aria-label="Image suivante">Suiv. ▶</button>
-          <a class="btn btn-ghost btn-sm" id="lb-download" download>Télécharger</a>
-          <button type="button" class="btn btn-primary btn-sm" id="lb-close" aria-label="Fermer la visionneuse">Fermer ✕</button>
-        </div>
+  <!-- MOBILE NATIVE BOTTOM TAB BAR -->
+  <nav class="bottom-nav" aria-label="Navigation mobile">
+    <a href="#accueil" class="bn-item active" data-route="accueil">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Accueil</span>
+    </a>
+    <a href="#mesures" class="bn-item" data-route="mesures">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2"/></svg>
+      <span>Mesures</span>
+    </a>
+    <a href="#plans" class="bn-item" data-route="plans">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <span>Plans</span>
+    </a>
+    <a href="#atelier" class="bn-item" data-route="atelier">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Atelier</span>
+    </a>
+    <a href="#achats" class="bn-item" data-route="achats">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span>Achats</span>
+    </a>
+    <a href="#validation" class="bn-item" data-route="validation">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Route</span>
+    </a>
+  </nav>
+
+  <!-- NATIVE DIALOG : FULLSCREEN GALLERY LIGHTBOX -->
+  <dialog id="lightbox" class="modal lightbox" aria-label="Visionneuse plein écran">
+    <div class="modal-bar">
+      <span id="lightbox-caption" class="modal-title"></span>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="lb-prev">◀ Préc.</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lb-next">Suiv. ▶</button>
+        <a class="btn btn-ghost btn-sm" id="lb-download" download>Télécharger</a>
+        <button type="button" class="btn btn-primary btn-sm" id="lb-close">Fermer ✕</button>
       </div>
-      <div class="lightbox-stage">
-        <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG : SYNC PC <-> SMARTPHONE (EXPORT / IMPORT JSON) -->
+  <dialog id="sync-dialog" class="modal sync-modal" aria-label="Sauvegarde et transfert PC vers Smartphone">
+    <div class="modal-bar">
+      <span class="modal-title">Synchroniser mon projet (PC ↔ Smartphone)</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-close">Fermer ✕</button>
+    </div>
+    <div class="sync-body">
+      <p class="muted">Vos mesures 12 points, vos achats cochés, votre progression dans le tutoriel et votre checklist sont sauvegardés automatiquement sur cet appareil. Pour les transférer sur un autre appareil, copiez ou téléchargez ce bloc JSON puis importez-le.</p>
+      <textarea id="sync-json-area" rows="9" spellcheck="false" aria-label="Données JSON du projet"></textarea>
+      <div class="sync-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-copy">Copier JSON</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-download">Télécharger .json</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-sync-import">Importer ce JSON</button>
       </div>
     </div>
   </dialog>
 
-  <!-- Accessible Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js" defer></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
